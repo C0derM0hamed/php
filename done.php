@@ -21,4 +21,16 @@ echo "<h1>Address : $address</h1>";
 
 echo "<h1>Department : $department</h1>";
 
+
+
+$fp = fopen("data.txt","a");
+
+fwrite($fp, $firstName .",".$lastName.",".$address .",");
+
+foreach ($skills as $skill) {
+    fwrite($fp, $skill . ",");
+}
+fwrite($fp, $department  . "\n");
+
+fclose($fp);
 ?>

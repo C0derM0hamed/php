@@ -1,5 +1,5 @@
 <link rel="stylesheet" href="style.css">
-<form action="done.php" method="Post">
+<form action="save.php" method="Post">
     <label for="fname">First Name :</label>
     <input type="text" name="FirstName" />
     <br>
@@ -31,7 +31,26 @@
     <label for="department">Department:</label>
     <input type="text" name="department" value="OpenSource" readonly />
     <br>
-
+    
     <input type="submit" value="Submit" />
     <input type="reset" value="Reset" />
+    <a href="list.php">View List</a>
+    <h3>View Student By ID</h3>
+
+    <input type="number" id="viewId" placeholder="Enter ID">
+
+    <a href="#" onclick="goToView()">View</a>
 </form>
+
+<script>
+function goToView() {
+    var id = document.getElementById("viewId").value;
+
+    if (id.trim() === "") {
+        alert("Please enter an ID");
+        return;
+    }
+
+    window.location.href = "view.php?id=" + id;
+}
+</script>
